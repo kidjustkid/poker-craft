@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: poker
+      POSTGRES_DB: poker
+      POSTGRES_PASSWORD: ${POKER_DB_PASSWORD:?Use --env-file .env.local}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - poker-data:/var/lib/postgresql
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "poker", "-d", "poker", "-h", "127.0.0.1"]
+      interval: 2s
+      retries: 20
+volumes:
+  poker-data:

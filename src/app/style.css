@@ -33,14 +33,14 @@ header {
 
 header > svg, small { color: var(--accent) }
 
-main {
+main:not(.workspace) {
   min-height: calc(100svh - 60px);
   display: grid;
   place-items: center;
   padding: 48px 20px 88px;
 }
 
-section { width: min(100%, 324px); text-align: center }
+main:not(.workspace) section { width: min(100%, 324px); text-align: center }
 
 h1 { font-size: 26px; line-height: 1.25; letter-spacing: -.04em; margin: 0 }
 p { margin: 8px 0 24px; color: var(--muted) }
@@ -59,8 +59,8 @@ a, button {
   transition: background .15s;
 }
 
-a { width: 100%; height: 40px; background: var(--text); color: #191a1d }
-a:hover { background: #dce0e6 }
+section a { width: 100%; height: 40px; background: var(--text); color: #191a1d }
+section a:hover { background: #dce0e6 }
 button { width: 34px; height: 34px; padding: 0; background: transparent; border: 0; color: var(--muted) }
 button:hover { background: var(--border); color: var(--text) }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
@@ -98,4 +98,90 @@ header > svg, .account button { flex-shrink: 0 }
 @media (max-width: 420px) {
   header { font-size: 18px; gap: 6px }
   .account { gap: 4px }
+}
+
+.account form { display: flex; align-items: center; gap: 8px; min-width: 0 }
+.account .import, .close {
+  width: auto;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #505359;
+  color: var(--text);
+}
+.account .import { margin-right: 8px; background: var(--accent); color: #102621; border: none }
+.account .import:hover { background: #96efd6 }
+dialog {
+  width: min(440px, 94vw);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid #484b51;
+  border-radius: 12px;
+  padding: 24px;
+  font: 14px/1.5 "Segoe UI", sans-serif;
+  white-space: normal;
+}
+dialog::backdrop { background: #0009 }
+h2 { margin: 0; font-size: 18px }
+.drop { height: 114px; width: 100%; border: 1px dashed #636870; background: var(--background); color: var(--text) }
+.drop.active { border-color: var(--accent); color: var(--accent) }
+.report { margin: 16px 0; white-space: pre-line; overflow-wrap: anywhere; max-height: 25vh; overflow: auto }
+.close { float: right }
+.workspace { padding: 20px 16px; min-width: 0 }
+.workspace h1 { margin-bottom: 20px; font-size: 22px }
+.empty { text-align: center; padding: 15vh 0 }
+.grid { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums }
+td, th { padding: 12px 16px; white-space: nowrap; text-align: right }
+th { background: var(--surface); font-weight: 500; color: var(--muted) }
+td { border-top: 1px solid var(--border) }
+:is(td,th):nth-child(-n+2) { text-align: left }
+td:first-child { color: var(--muted) }
+tbody tr:hover { background: #ffffff05 }
+.win { color: var(--accent) }
+.loss { color: #ff929a }
+@media (max-width: 540px) {
+  .account .import { padding: 0 9px; margin: 0 }
+  .import svg { display: none }
+  .account form { gap: 2px }
+}
+@media (max-width: 380px) {
+  .account small { display: none }
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr);
+  min-height: calc(100svh - 60px);
+}
+.shell nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 10px;
+  border-right: 1px solid var(--border);
+  background: #242529;
+}
+nav a {
+  justify-content: flex-start;
+  padding: 0 12px;
+  height: 36px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #c4c7cd;
+}
+nav a:hover { background: var(--border) }
+nav a[aria-current] { color: var(--accent); background: #79dfc318 }
+details { border-bottom: 1px solid var(--border) }
+summary { padding: 12px; cursor: pointer }
+summary:hover { background: var(--surface) }
+pre { overflow: auto; padding: 16px; background: var(--surface) }
+@media (max-width: 760px) {
+  .shell { display: block }
+  .shell nav { flex-direction: row; padding: 8px; border: 0; border-bottom: 1px solid var(--border) }
+  nav a { flex: 1; justify-content: center; padding: 0 4px; font-size: 13px }
+  .workspace { padding: 16px 10px }
+}
+@media (max-width: 440px) {
+  nav svg { display: none }
 }
