@@ -57,7 +57,23 @@ test("GitHub login, access control and logout", async (t) => {
   id = 42;
   const result = await login();
   const cookie = result.headers.getSetCookie().find(s => s.startsWith("poker_craft_session=")).split(";")[0];
-  assert.match(await (await get("/", cookie)).text(), /player</);
+  const page = await (await get("/", cookie)).text();
+  assert.match(page, /player</);
+  assert.match(page, /Tournaments/);
+  assert.doesNotMatch(page, /href="\/?\?tab=hands"/);
+  for (const [key, name] of [["hands", "Tournaments"], ["statistics", "Statistics"]]) {
+    const tab = await get("/?tab=" + key, cookie);
+    assert.equal(tab.status, 200);
+    assert.ok((await tab.text()).includes("<h1>" + name + "</h1>"));
+  }
+  assert.equal((await get("/api/import", "", "POST")).status, 401);
+  assert.equal((await get("/api/import", cookie, "POST")).status, 403);
+  const body = new FormData();
+  body.append("files", new File(["unknown"], "example.txt"));
+  const response = await request(base + "/api/import", {
+    method: "POST", headers: { cookie, "x-poker-import": "1" }, body,
+  });
+  assert.deepEqual(await response.json(), { hands: 0, results: 0, skipped: ["example.txt"] });
   assert.match(location(await get("/", cookie + "x")), /\/login$/);
   const logout = await get("/auth/logout", cookie, "POST");
   assert.equal(logout.status, 303);

@@ -1,3 +1,4 @@
+import { ImportButton } from "./import-button";
 export function Header({ login }: { login?: string }) {
   return (
     <header>
@@ -6,16 +7,19 @@ export function Header({ login }: { login?: string }) {
       </svg>
       Poker Craft
       {login && (
-        <form className="account" action="/auth/logout" method="post">
-          <small title={login}>@{login}</small>
-          <button type="submit" aria-label="Sign out" title="Sign out">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"
-              strokeLinejoin="round" aria-hidden="true">
-              <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M9 12h12m-5-5 5 5-5 5" />
-            </svg>
-          </button>
-        </form>
+        <div className="account">
+          <ImportButton />
+          <form action="/auth/logout" method="post">
+            <small title={login}>@{login}</small>
+            <button type="submit" aria-label="Sign out" title="Sign out">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"
+                strokeLinejoin="round" aria-hidden="true">
+                <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M9 12h12m-5-5 5 5-5 5" />
+              </svg>
+            </button>
+          </form>
+        </div>
       )}
     </header>
   );

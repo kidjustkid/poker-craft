@@ -1,8 +1,9 @@
 {
   "name": "poker-craft",
   "private": true,
+  "type": "module",
   "scripts": {
-    "test": "next build && node --test auth.test.mjs",
+    "test": "next build && node --test auth.test.mjs import.test.mjs",
     "dev": "next dev -p 3001",
     "build": "next build",
     "start": "next start -p 3001",
@@ -11,6 +12,7 @@
   "dependencies": {
     "jose": "^6.2.12",
     "next": "16.3.6",
+    "postgres": "^4.4.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "zod": "^4.6.5"
