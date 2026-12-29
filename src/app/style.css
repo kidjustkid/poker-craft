@@ -1,14 +1,101 @@
+:root {
+  color-scheme: dark;
+  --background: #1e1f22;
+  --surface: #2b2d30;
+  --border: #393b40;
+  --text: #f2f3f5;
+  --muted: #acafb7;
+  --accent: #79dfc3;
+}
+
 * { box-sizing: border-box }
-body { margin:0; min-height:100svh; display:grid; place-items:center; background:radial-gradient(ellipse at 50% 40%,#164739,transparent 65%),#071a16; color:#fff9ec; font:18px Arial,sans-serif }
-header { position:absolute; top:24px; left:5%; font-weight:700 }
-b,small { color:#99eac2 }
-main { text-align:center; padding:110px 20px 70px; max-width:440px }
-h1 { font:normal clamp(42px,10vw,68px) Georgia,serif; letter-spacing:-.05em; margin:32px 0 12px }
-p { line-height:1.5; color:#bdd1c9; margin:0 0 32px }
-a,button { display:inline-block; border:none; background:#a4efc7; color:#082a20; text-decoration:none; padding:17px 42px; font:bold 16px Arial; border-radius:12px; cursor:pointer }
-a:hover,button:hover { background:#c9ffdf }
-aside { color:#ffbcaa; font-size:15px; margin-top:20px }
-.cards { display:flex; justify-content:center }
-i { display:block; background:#fff8e9; color:#102d28; width:86px; height:122px; border-radius:9px; transform:rotate(-14deg); font:bold 24px Georgia; text-align:left; padding:6px 9px; box-shadow:0 8px 22px #001b1666 }
-i+i { transform:rotate(13deg) translateY(3px); margin-left:-26px; color:#df5044 }
-span { display:block; text-align:center; font:52px/1 Georgia }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+header {
+  white-space: nowrap;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-inline: clamp(16px, 3vw, 40px);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 21px;
+  letter-spacing: -.04em;
+  font-weight: 650;
+}
+
+header > svg, small { color: var(--accent) }
+
+main {
+  min-height: calc(100svh - 60px);
+  display: grid;
+  place-items: center;
+  padding: 48px 20px 88px;
+}
+
+section { width: min(100%, 324px); text-align: center }
+
+h1 { font-size: 26px; line-height: 1.25; letter-spacing: -.04em; margin: 0 }
+p { margin: 8px 0 24px; color: var(--muted) }
+
+a, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding-inline: 14px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 7px;
+  transition: background .15s;
+}
+
+a { width: 100%; height: 40px; background: var(--text); color: #191a1d }
+a:hover { background: #dce0e6 }
+button { width: 34px; height: 34px; padding: 0; background: transparent; border: 0; color: var(--muted) }
+button:hover { background: var(--border); color: var(--text) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+aside { margin-top: 16px; color: #ff999f; font-size: 13px }
+
+.cards { display: flex; justify-content: center; margin: 0 0 32px }
+.cards i {
+  width: 62px;
+  height: 86px;
+  padding: 5px 7px;
+  border: 1px solid #ffffff40;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #444952, #282b31);
+  color: var(--accent);
+  font: bold 17px/1 Georgia, serif;
+  text-align: left;
+  transform: rotate(-15deg);
+  box-shadow: 0 6px 14px #0004;
+}
+
+.cards i + i { margin-left: -17px; transform: rotate(13deg) translateY(2px); color: #ff838d }
+.cards span { display: block; text-align: center; font: 38px/1 Georgia, serif }
+
+header > svg, .account button { flex-shrink: 0 }
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  min-width: 0;
+  letter-spacing: normal;
+  font-weight: 400;
+}
+.account small { font-size: 14px; overflow: hidden; text-overflow: ellipsis }
+@media (max-width: 420px) {
+  header { font-size: 18px; gap: 6px }
+  .account { gap: 4px }
+}
